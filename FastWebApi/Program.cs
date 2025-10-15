@@ -1,6 +1,13 @@
-var builder = WebApplication.CreateBuilder(args);
-var app = builder.Build();
+using FastEndpoints;
+using FastEndpoints.Swagger;
 
-app.MapGet("/", () => "Hello World!");
+var bld = WebApplication.CreateBuilder();
+bld.Services
+    .AddFastEndpoints()
+    .SwaggerDocument();
+
+var app = bld.Build();
+app.UseFastEndpoints()
+    .UseSwaggerGen();
 
 app.Run();
