@@ -1,4 +1,3 @@
-using FastEndpoints;
 using FastWebApi.Common.Persistence;
 
 namespace FastWebApi.Features.Monkeys;

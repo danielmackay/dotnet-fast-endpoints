@@ -1,4 +1,3 @@
-using FastEndpoints;
 using FastEndpoints.Swagger;
 using FastWebApi.Common.Persistence;
 
