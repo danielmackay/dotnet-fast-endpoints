@@ -1,4 +1,4 @@
-namespace FastWebApi.Common.Commands;
+namespace FastWebApi.Features.Monkeys.Commands;
 
 public record EmailZooCommand(string MonkeyName, int MonkeyAge) : ICommand;
 

@@ -1,6 +1,6 @@
 using FastWebApi.Common.Persistence;
 
-namespace FastWebApi.Common.Events;
+namespace FastWebApi.Features.Monkeys.Events;
 
 public record MonkeyCreatedEvent(string MonkeyName, int MonkeyAge) : IEvent;
 

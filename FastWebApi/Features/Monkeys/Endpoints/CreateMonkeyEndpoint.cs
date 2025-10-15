@@ -1,9 +1,9 @@
 using FastWebApi.Common.Persistence;
-using FastWebApi.Common.Commands;
-using FastWebApi.Common.Events;
+using FastWebApi.Features.Monkeys.Commands;
+using FastWebApi.Features.Monkeys.Events;
 using FluentValidation;
 
-namespace FastWebApi.Features.Monkeys;
+namespace FastWebApi.Features.Monkeys.Endpoints;
 
 public record CreateMonkeyRequest(string Name, int Age, string Temperament);
 

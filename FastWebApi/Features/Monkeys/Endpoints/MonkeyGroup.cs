@@ -1,6 +1,6 @@
 using FastEndpoints.Swagger;
 
-namespace FastWebApi.Features.Monkeys;
+namespace FastWebApi.Features.Monkeys.Endpoints;
 
 public class MonkeyGroup : Group
 {

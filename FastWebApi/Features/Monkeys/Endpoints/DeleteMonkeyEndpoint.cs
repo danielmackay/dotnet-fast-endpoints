@@ -1,6 +1,6 @@
 using FastWebApi.Common.Persistence;
 
-namespace FastWebApi.Features.Monkeys;
+namespace FastWebApi.Features.Monkeys.Endpoints;
 
 // NOTE: Id gets bound from the route to the request.
 // See: https://fast-endpoints.com/docs/model-binding

@@ -1,6 +1,6 @@
 using FastWebApi.Common.Persistence;
 
-namespace FastWebApi.Features.Monkeys;
+namespace FastWebApi.Features.Monkeys.Endpoints;
 
 public record GetMonkeysResponse(List<GetMonkeysResponse.MonkeyDto> Monkeys)
 {
