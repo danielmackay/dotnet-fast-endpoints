@@ -1,3 +1,5 @@
+using FluentValidation;
+
 namespace FastWebApi.Features.Monkeys;
 
 public record CreateMonkeyRequest(string Name, int Age, string Temperament);
@@ -20,5 +22,17 @@ public class AddMonkeyEndpoint : Endpoint<CreateMonkeyRequest>
         return Task.CompletedTask;
 
         // This will default to returning a 204 as our endpoint does not have a response type
+    }
+}
+
+public class CreateMonkeyValidator : Validator<CreateMonkeyRequest>
+{
+    public CreateMonkeyValidator()
+    {
+        RuleFor(x => x.Name).NotEmpty();
+        RuleFor(x => x.Age).GreaterThan(0);
+        RuleFor(x => x.Temperament)
+            .Must(temperament => Enum.TryParse<Common.Domain.Monkeys.Temperament>(temperament, true, out _))
+            .WithMessage("Temperament must be a valid value.");
     }
 }
