@@ -1,12 +1,14 @@
 using FastEndpoints.Swagger;
 using FastWebApi.Common.Persistence;
 using FastWebApi.Common.Preprocessors;
+using FastWebApi.Common.Middleware;
 
 var bld = WebApplication.CreateBuilder();
 bld.Services
     .AddSingleton<MonkeyRepository>()
     .AddFastEndpoints()
-    .SwaggerDocument();
+    .SwaggerDocument()
+    .AddCommandMiddleware(c => c.Register(typeof(CommandLogger<,>)));
 
 var app = bld.Build();
 app.UseFastEndpoints(c =>

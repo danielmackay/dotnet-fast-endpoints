@@ -1,4 +1,6 @@
 using FastWebApi.Common.Persistence;
+using FastWebApi.Common.Commands;
+using FastWebApi.Common.Events;
 using FluentValidation;
 
 namespace FastWebApi.Features.Monkeys;
@@ -28,6 +30,9 @@ public class AddMonkeyEndpoint(MonkeyRepository repository) : Endpoint<CreateMon
         var temperament = Enum.Parse<Common.Domain.Monkeys.Temperament>(req.Temperament, true);
         var monkey = Common.Domain.Monkeys.Monkey.Create(req.Name, req.Age, temperament);
         repository.Create(monkey);
+
+        // Added command to separate logic
+        await new EmailZooCommand(req.Name, req.Age).ExecuteAsync(ct);
 
         // This will default to returning a 204 as our endpoint does not have a response type
     }
