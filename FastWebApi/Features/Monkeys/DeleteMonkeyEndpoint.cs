@@ -10,8 +10,8 @@ public class DeleteMonkeyEndpoint(MonkeyRepository repository) : Endpoint<Delete
 {
     public override void Configure()
     {
-        Delete("/api/monkeys/{Id}");
-        AllowAnonymous();
+        Delete("/{Id}");
+        Group<MonkeyGroup>();
     }
 
     public override async Task HandleAsync(DeleteMonkeyRequest req, CancellationToken ct)

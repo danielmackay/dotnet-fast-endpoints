@@ -11,8 +11,8 @@ public class GetMonkeysEndpoint(MonkeyRepository repository) : EndpointWithoutRe
 {
     public override void Configure()
     {
-        Get("/api/monkeys");
-        AllowAnonymous();
+        Get("");
+        Group<MonkeyGroup>();
     }
 
     public override async Task HandleAsync(CancellationToken ct)

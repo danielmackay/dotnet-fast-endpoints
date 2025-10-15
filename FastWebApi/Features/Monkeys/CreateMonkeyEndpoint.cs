@@ -9,8 +9,8 @@ public class AddMonkeyEndpoint(MonkeyRepository repository) : Endpoint<CreateMon
 {
     public override void Configure()
     {
-        Post("/api/monkeys");
-        AllowAnonymous();
+        Post("");
+        Group<MonkeyGroup>();
         DontThrowIfValidationFails();
     }
 
