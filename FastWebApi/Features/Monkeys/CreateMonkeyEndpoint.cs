@@ -44,3 +44,22 @@ public class CreateMonkeyValidator : Validator<CreateMonkeyRequest>
             .WithMessage("Temperament must be a valid value.");
     }
 }
+
+public class CreateMonkeySummary : Summary<AddMonkeyEndpoint>
+{
+    public CreateMonkeySummary()
+    {
+        Summary = "Create a new monkey";
+        Description = "Adds a new monkey to the collection. The system has a maximum limit of 5 monkeys.";
+        
+        Response(204, "Monkey created successfully");
+        Response(400, "Invalid request data or monkey limit reached");
+        Response(500, "Internal server error");
+        
+        ExampleRequest = new CreateMonkeyRequest(
+            Name: "Bubbles",
+            Age: 4,
+            Temperament: "Playful"
+        );
+    }
+}
