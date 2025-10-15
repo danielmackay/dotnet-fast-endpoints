@@ -31,6 +31,9 @@ public class AddMonkeyEndpoint(MonkeyRepository repository) : Endpoint<CreateMon
         var monkey = Common.Domain.Monkeys.Monkey.Create(req.Name, req.Age, temperament);
         repository.Create(monkey);
 
+        // publish event to loosely couple changes
+        await new MonkeyCreatedEvent(req.Name, req.Age).PublishAsync(Mode.WaitForAll, ct);
+
         // Added command to separate logic
         await new EmailZooCommand(req.Name, req.Age).ExecuteAsync(ct);
 
