@@ -1,25 +1,33 @@
+using FastWebApi.Common.Persistence;
 using FluentValidation;
 
 namespace FastWebApi.Features.Monkeys;
 
 public record CreateMonkeyRequest(string Name, int Age, string Temperament);
 
-public class AddMonkeyEndpoint : Endpoint<CreateMonkeyRequest>
+public class AddMonkeyEndpoint(MonkeyRepository repository) : Endpoint<CreateMonkeyRequest>
 {
     public override void Configure()
     {
         Post("/api/monkeys");
         AllowAnonymous();
+        DontThrowIfValidationFails();
     }
 
-    public override Task HandleAsync(CreateMonkeyRequest req, CancellationToken ct)
+    public override async Task HandleAsync(CreateMonkeyRequest req, CancellationToken ct)
     {
+        // NOTE: This could be custom logic (as below) or a result from your domain layer
+        var monkeyCount = repository.GetAll().Count;
+        if (monkeyCount >= 5)
+        {
+            AddError("Monkey limit reached. Cannot add more monkeys.");
+            await Send.ErrorsAsync(cancellation: ct);
+            return;
+        }
+
         var temperament = Enum.Parse<Common.Domain.Monkeys.Temperament>(req.Temperament, true);
         var monkey = Common.Domain.Monkeys.Monkey.Create(req.Name, req.Age, temperament);
-        var repository = Resolve<Common.Persistence.MonkeyRepository>();
         repository.Create(monkey);
-
-        return Task.CompletedTask;
 
         // This will default to returning a 204 as our endpoint does not have a response type
     }
