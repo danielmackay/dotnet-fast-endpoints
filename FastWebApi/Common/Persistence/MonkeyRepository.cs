@@ -20,4 +20,14 @@ public class MonkeyRepository
     {
         return _monkeys.AsReadOnly();
     }
+
+    public bool Delete(Guid id)
+    {
+        var monkey = _monkeys.FirstOrDefault(m => m.Id == id);
+        if (monkey is null)
+            return false;
+
+        _monkeys.Remove(monkey);
+        return true;
+    }
 }
